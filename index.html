@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TechBlog — Dark Responsive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071018; --card:#0f1720; --muted:#9aa4b2; --accent:#7c5cff; --accent-2:#00d9ff; --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background-color:var(--bg);color:#e6eef8;-webkit-font-smoothing:antialiased;
+      background-image: linear-gradient(180deg, rgba(2,6,23,0.72), rgba(3,7,16,0.88)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+      background-size:cover;background-position:center center
+    }
+    .container{max-width:1200px;margin:0 auto;padding:20px}
+    header.sticky{position:sticky;top:0;z-index:60;background:linear-gradient(90deg, rgba(2,6,23,0.6), rgba(3,7,16,0.55));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 6px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+    .brand .title{font-weight:700;font-size:18px;letter-spacing:0.6px;color:var(--accent-2)}
+    nav.links{display:flex;gap:18px;align-items:center}
+    nav.links a{color:#dbeafe;text-decoration:none;font-weight:500}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071018}
+    .btn-ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+    .hamburger{display:none;background:transparent;border:0;color:var(--muted);font-size:22px}
+
+    /* HERO */
+    .hero{padding:40px 0 20px;text-align:center}
+    .kicker{display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071018;font-weight:700;margin-bottom:14px}
+    .hero h1{font-size:44px;line-height:1.03;margin:8px 0}
+    .hero p{max-width:760px;margin:12px auto;color:#c9d8e8}
+    .hero .hero-actions{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+    /* SEARCH */
+    .search-wrap{display:flex;justify-content:center;margin-top:22px}
+    .search{width:100%;max-width:920px;background:var(--glass);padding:10px;border-radius:12px;display:flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,0.03)}
+    .search input{flex:1;padding:10px;border:0;background:transparent;color:inherit;outline:none;font-size:15px}
+
+    /* GRID */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:340px;transform:translateY(10px);opacity:0}
+    .card img{width:100%;height:180px;object-fit:cover;display:block}
+    .card .content{padding:14px;display:flex;flex-direction:column;gap:10px}
+    .card h3{margin:0;color:var(--accent-2);font-size:18px}
+    .card p{margin:0;color:#cfe3ffcc;font-size:14px;flex:1}
+    .card .meta{font-size:12px;color:var(--muted)}
+    .card .read{margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted);margin-right:6px}
+
+    /* ABOUT */
+    .about{margin-top:48px;padding:36px;border-radius:12px;background:linear-gradient(90deg, rgba(124,92,255,0.04), rgba(0,217,255,0.03));border:1px solid rgba(255,255,255,0.02)}
+
+    footer{margin-top:36px;padding:20px 0;text-align:center;color:var(--muted)}
+
+    /* Animations */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .container { padding: 15px; }
+    }
+    
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 36px; }
+      .about { padding: 24px; }
+    }
+    
+    @media (max-width: 768px) {
+      .hero { padding: 30px 0 15px; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 15px; }
+      .card { min-height: 300px; }
+      .card img { height: 160px; }
+    }
+    
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      nav.links { display: none; }
+      .hamburger { display: block; }
+      .brand .title { font-size: 16px; }
+      header.sticky { padding: 8px 0; }
+      .container { padding: 12px; }
+      .nav-actions .btn { padding: 6px 10px; font-size: 14px; }
+      .hero-actions .btn { padding: 10px 16px; }
+      .search input { font-size: 14px; }
+      .card .content { padding: 12px; }
+      .card h3 { font-size: 16px; }
+      .card p { font-size: 13px; }
+      .card .read { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .card .read .btn { align-self: flex-end; }
+      .about { margin-top: 30px; padding: 20px; }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 28px; }
+      .hero p { font-size: 14px; }
+      .brand img { width: 36px; height: 36px; }
+      .brand .title { font-size: 15px; }
+      .brand > div > div:last-child { font-size: 10px; }
+      .nav { padding: 5px 0; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn { width: 100%; }
+      .search { padding: 8px; }
+      .card { min-height: 280px; }
+      .card img { height: 140px; }
+      .about { padding: 16px; }
+      footer { font-size: 14px; }
+    }
+    
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 24px; }
+      .hero p { font-size: 13px; }
+      .card { min-height: 260px; }
+      .card img { height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky">
+    <div class="container nav">
+      <div class="brand">
+        <img src="https://img.icons8.com/fluency/96/000000/artificial-intelligence.png" alt="TechBlog logo">
+        <div>
+          <div class="title">TechBlog</div>
+          <div style="font-size:12px;color:var(--muted)">News • Tutorials • Insights</div>
+        </div>
+      </div>
+
+      <nav class="links">
+        <a href="#blogs">Blogs</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="openLogin()">Login</button>
+        <button class="btn btn-primary" onclick="openSignup()">Get Started</button>
+        <button class="hamburger" onclick="toggleMobile()">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" style="display:none;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(3,7,16,0.55));padding:10px 20px;border-top:1px solid rgba(255,255,255,0.02)">
+      <div class="container" style="display:flex;flex-direction:column;gap:10px">
+        <a href="#blogs" style="color:#dbeafe;text-decoration:none">Blogs</a>
+        <a href="#about" style="color:#dbeafe;text-decoration:none">About</a>
+        <a href="#contact" style="color:#dbeafe;text-decoration:none">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">Featured</div>
+      <h1>Stay ahead in technology</h1>
+      <p>Daily articles, hands-on tutorials and deep-dive explainers about AI, web development and cloud.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="openSignup()">Get Started</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('s').focus()">Search Blogs</button>
+      </div>
+    </section>
+
+    <div class="search-wrap">
+      <div class="search">
+        <svg xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#9fb4cf" stroke-width="1.6"/><path d="M21 21l-4.35-4.35" stroke="#9fb4cf" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="s" placeholder="Search by title, tag, or author" />
+      </div>
+    </div>
+
+    <section id="blogs" class="grid" aria-live="polite"></section>
+
+    <section id="about" class="about">
+      <h2 style="color:var(--accent-2)">About TechBlog</h2>
+      <p style="color:#cfe3ffcc">TechBlog curates concise, practical technical articles — tutorials, explainers and opinions — to help engineers and curious learners ship better software faster.</p>
+    </section>
+
+    <section id="contact" style="margin-top:18px;padding:18px 0;color:var(--muted)">
+      <div style="display:flex;justify-content:center"><a href="mailto:hello@techblog.com" class="btn btn-ghost">hello@techblog.com</a></div>
+    </section>
+
+    <footer>© 2025 TechBlog</footer>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.6);align-items:center;justify-content:center;z-index:80">
+    <div id="authCard" style="background:var(--card);padding:20px;border-radius:12px;max-width:520px;width:94%;box-shadow:0 6px 24px rgba(3,7,16,0.6)">
+      <h3 id="authTitle">Signup</h3>
+      <form id="authForm" style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <input id="nameInput" placeholder="Full name" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+        <input id="emailInput" type="email" placeholder="Email" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" required />
+        <input id="passInput" type="password" placeholder="Password" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" required />
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+          <button type="button" class="btn btn-ghost" onclick="closeAuth()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+        <div id="authMsg" style="color:var(--muted);font-size:13px;margin-top:6px"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 50 real-ish blog entries (short, varied) with reliable pics via picsum.photos seed
+    const posts = [
+      {title:'AI Model Compression Techniques', author:'Ahsan', tags:['ai','ml'], excerpt:'How to shrink large models for edge deployment without losing performance.', imageSeed:'ai1', content:'Model compression reduces size using pruning, quantization, and distillation.'},
+      {title:'Building Real-time Apps with WebSockets', author:'Zara', tags:['web','realtime'], excerpt:'Use WebSockets to push low-latency updates to clients for chat and dashboards.', imageSeed:'ws2', content:'WebSockets provide persistent connections allowing two-way communication.'},
+      {title:'A Practical Guide to Kubernetes', author:'Lina', tags:['k8s','devops'], excerpt:'Core concepts and patterns to run resilient applications on Kubernetes.', imageSeed:'k8s3', content:'Kubernetes orchestrates containers, manages scaling and self-healing.'},
+      {title:'Intro to Secure Coding Practices', author:'Bilal', tags:['security'], excerpt:'Small habits that prevent large vulnerabilities in your codebase.', imageSeed:'sec4', content:'Validate inputs, use parameterized queries, and practice least privilege.'},
+      {title:'Serverless vs Containers: When to Choose What', author:'Maya', tags:['cloud'], excerpt:'Compare costs, scaling and operational differences to pick the right model.', imageSeed:'cloud5', content:'Serverless abstracts servers; containers provide more control and portability.'},
+      {title:'Design Systems for Faster Frontend', author:'Ahsan', tags:['design','frontend'], excerpt:'How a shared component library speeds development across teams.', imageSeed:'ui6', content:'Consistent tokens and components reduce duplication and visual drift.'},
+      {title:'Practical Git Workflows', author:'Zara', tags:['git','tools'], excerpt:'Branching strategies and tips to keep history clean and reviews fast.', imageSeed:'git7', content:'Use feature branches, PRs, and protected main branches for collaboration.'},
+      {title:'Understanding OAuth2', author:'Lina', tags:['auth','security'], excerpt:'OAuth2 flows demystified: authorization code, implicit, client credentials.', imageSeed:'oauth8', content:'OAuth2 delegates permissions and uses tokens rather than passwords.'},
+      {title:'Optimizing Web Performance', author:'Bilal', tags:['web','perf'], excerpt:'Critical render path, lazy loading and resource hints to speed pages.', imageSeed:'perf9', content:'Measure with Lighthouse and prioritize above-the-fold assets.'},
+      {title:'Edge Computing Use Cases', author:'Maya', tags:['edge','cloud'], excerpt:'Where running close to users reduces latency and costs.', imageSeed:'edge10', content:'Edge is great for personalization, streaming, and IoT aggregation.'},
+
+      {title:'Introduction to Prompt Engineering', author:'Ahsan', tags:['ai'], excerpt:'Techniques to reliably elicit better outputs from LLMs.', imageSeed:'prompt11', content:'Prompt templates, chain-of-thought, and temperature tuning are key.'},
+      {title:'TypeScript Patterns for Scale', author:'Zara', tags:['typescript','frontend'], excerpt:'Typing tips to keep large codebases maintainable.', imageSeed:'ts12', content:'Use discriminated unions and incremental typing for migration.'},
+      {title:'Monitoring with Prometheus & Grafana', author:'Lina', tags:['devops','monitoring'], excerpt:'Collect metrics, create dashboards and alert on SLOs.', imageSeed:'prom13', content:'Instrument important metrics and set meaningful alert thresholds.'},
+      {title:'Mobile Web: Progressive Enhancement', author:'Bilal', tags:['mobile','web'], excerpt:'Make experiences work on all devices, then enhance for modern ones.', imageSeed:'pwa14', content:'Start with semantic HTML and add JS features progressively.'},
+      {title:'Data Privacy Basics', author:'Maya', tags:['privacy','law'], excerpt:'Principles to design systems that respect user privacy.', imageSeed:'privacy15', content:'Minimize data collection and provide easy deletion paths.'},
+      {title:'GraphQL Best Practices', author:'Ahsan', tags:['graphql','api'], excerpt:'Schema design, caching and pagination patterns.', imageSeed:'gql16', content:'Avoid overfetching; use persisted queries and efficient resolvers.'},
+      {title:'Building CI Pipelines', author:'Zara', tags:['ci','devops'], excerpt:'Automate tests, linting and deployments using pipelines.', imageSeed:'ci17', content:'Keep pipelines fast: parallelize and cache dependencies.'},
+      {title:'Accessibility Wins for Web', author:'Lina', tags:['a11y'], excerpt:'Small changes that massively improve inclusivity.', imageSeed:'a11y18', content:'Use semantic roles, keyboard navigation, and proper labels.'},
+      {title:'Container Security Checklist', author:'Bilal', tags:['security','containers'], excerpt:'Reduce attack surface of containerized apps.', imageSeed:'ctn19', content:'Scan images, run as non-root and limit capabilities.'},
+      {title:'Building Observability', author:'Maya', tags:['observability'], excerpt:'Logs, metrics and traces — the three pillars explained.', imageSeed:'obs20', content:'Correlate traces with logs to debug production issues faster.'},
+
+      {title:'Neural Networks 101', author:'Ahsan', tags:['ai','ml'], excerpt:'Key building blocks of modern neural models.', imageSeed:'nn21', content:'Layers, activations, and loss functions form the core.'},
+      {title:'State Management in React', author:'Zara', tags:['react','frontend'], excerpt:'Local vs global state and when to use reducers or stores.', imageSeed:'react22', content:'Lift state up, use contexts sparingly, and prefer small stores.'},
+      {title:'Cost Optimization in Cloud', author:'Lina', tags:['cloud','ops'], excerpt:'Tips to lower cloud bills without sacrificing reliability.', imageSeed:'cost23', content:'Right-size instances and use reserved capacity where sensible.'},
+      {title:'Writing Effective Unit Tests', author:'Bilal', tags:['testing'], excerpt:'Fast, deterministic unit tests that developers love.', imageSeed:'test24', content:'Mock external calls and test behavior, not implementation.'},
+      {title:'Intro to Rust for Systems', author:'Maya', tags:['rust','systems'], excerpt:'Why Rust is gaining traction for safe systems programming.', imageSeed:'rust25', content:'Ownership and borrowing prevent whole classes of bugs.'},
+      {title:'Feature Flags at Scale', author:'Ahsan', tags:['product','devops'], excerpt:'How flags enable safer rollouts and experiments.', imageSeed:'flag26', content:'Use centralized flagging and audit changes for safety.'},
+      {title:'Building a Design Token System', author:'Zara', tags:['design'], excerpt:'Tokens make themes consistent across platforms.', imageSeed:'token27', content:'Store tokens centrally and sync across platforms.'},
+      {title:'Distributed Tracing Explained', author:'Lina', tags:['observability'], excerpt:'Trace requests across services to find latency hotspots.', imageSeed:'trace28', content:'Use unique trace IDs and propagate context across calls.'},
+      {title:'Progressive Web Apps Primer', author:'Bilal', tags:['pwa','web'], excerpt:'Offline-first apps with service workers and caching strategies.', imageSeed:'pwa29', content:'Cache critical assets and provide an installable manifest.'},
+      {title:'MLOps: From Notebook to Prod', author:'Maya', tags:['ml','devops'], excerpt:'CI/CD for models and model versioning tips.', imageSeed:'mlops30', content:'Automate training, testing and model promotion pipelines.'},
+
+      {title:'Secure API Design', author:'Ahsan', tags:['api','security'], excerpt:'Auth, rate limits and input validation for secure APIs.', imageSeed:'api31', content:'Use strong auth, validate inputs and throttle suspicious traffic.'},
+      {title:'Web Animations that Perform', author:'Zara', tags:['frontend','ux'], excerpt:'Use transforms & will-change for smooth animations.', imageSeed:'anim32', content:'Avoid layout-triggering animations; prefer GPU-accelerated transforms.'},
+      {title:'Database Indexing Strategies', author:'Lina', tags:['db','sql'], excerpt:'Indexes speed reads but affect writes — design carefully.', imageSeed:'db33', content:'Index selective columns and monitor index usage.'},
+      {title:'Event-driven Architectures', author:'Bilal', tags:['architecture'], excerpt:'Loose coupling and scalability with events and queues.', imageSeed:'event34', content:'Design idempotent consumers and consider ordering guarantees.'},
+      {title:'Writing Clear Technical Docs', author:'Maya', tags:['docs','writing'], excerpt:'Structure docs for discoverability and quick resolution.', imageSeed:'docs35', content:'Use examples, quickstart and reference sections for clarity.'},
+      {title:'GPU vs TPU: Which to Choose', author:'Ahsan', tags:['ai','hardware'], excerpt:'Tradeoffs between flexibility and performance for model training.', imageSeed:'gpu36', content:'GPUs are flexible; TPUs can be cheaper for certain workloads.'},
+      {title:'SRE Principles You Should Know', author:'Zara', tags:['sre','ops'], excerpt:'Error budgets, SLIs and blameless postmortems.', imageSeed:'sre37', content:'Use SLOs to balance reliability and feature velocity.'},
+      {title:'Static Site Generators Compared', author:'Lina', tags:['web','ssg'], excerpt:'Next.js, Hugo, Eleventy — pros and cons for each.', imageSeed:'ssg38', content:'Choose based on data needs, build speed and plugin ecosystem.'},
+      {title:'Hardware for Developers', author:'Bilal', tags:['hardware','productivity'], excerpt:'How to pick a development machine for your workflow.', imageSeed:'hw39', content:'Consider CPU, RAM, storage and external monitor support.'},
+      {title:'APIs for Large-scale Systems', author:'Maya', tags:['api','architecture'], excerpt:'Versioning, compatibility and deprecation strategies.', imageSeed:'api40', content:'Follow semantic versioning and maintain backward compatibility.'},
+
+      {title:'Understanding Transformers', author:'Ahsan', tags:['ai','nlp'], excerpt:'The architecture behind modern LLMs explained simply.', imageSeed:'tf41', content:'Attention mechanisms let models focus on relevant tokens.'},
+      {title:'Infrastructure as Code with Terraform', author:'Zara', tags:['infra','terraform'], excerpt:'Manage cloud resources declaratively and reproducibly.', imageSeed:'tf42', content:'Use modules and state locking for safe collaboration.'},
+      {title:'Low-latency Network Design', author:'Lina', tags:['networking'], excerpt:'Strategies to shave milliseconds off critical paths.', imageSeed:'net43', content:'Use CDN, TCP tuning, and colocated services where possible.'},
+      {title:'Intro to WebAssembly', author:'Bilal', tags:['wasm','web'], excerpt:'Run high-performance code in the browser with WASM.', imageSeed:'wasm44', content:'Great for CPU-heavy tasks like image processing.'},
+      {title:'Observability vs Monitoring', author:'Maya', tags:['observability'], excerpt:'Why telemetry + context matters beyond alerts.', imageSeed:'obs45', content:'Observability helps ask new questions about system behavior.'},
+      {title:'Scaling Databases Horizontally', author:'Ahsan', tags:['db','scaling'], excerpt:'Sharding patterns and tradeoffs for distributed stores.', imageSeed:'shard46', content:'Sharding distributes load but increases complexity.'},
+      {title:'Designing Feature Flags', author:'Zara', tags:['product'], excerpt:'Rollouts, targeting and clean-up strategies for flags.', imageSeed:'flag47', content:'Expire flags after rollout and backfill metrics for impact.'},
+      {title:'AI Ethics: Practical Considerations', author:'Lina', tags:['ai','ethics'], excerpt:'Bias, transparency and governance in applied AI projects.', imageSeed:'ethic48', content:'Document datasets and use fairness metrics where applicable.'},
+      {title:'End-to-end Testing Strategies', author:'Bilal', tags:['testing','qa'], excerpt:'Balance speed and coverage with targeted e2e tests.', imageSeed:'test49', content:'Keep e2e suites small and focus on critical user journeys.'},
+      {title:'Deploying with Blue-Green', author:'Maya', tags:['deploy','ops'], excerpt:'Zero-downtime deployments pattern and rollback tips.', imageSeed:'bg50', content:'Blue-green reduces risk by switching traffic atomically.'}
+    ];
+
+    // helper to construct reliable image URL using picsum with seed
+    function imgFor(seed){
+      // use picsum.photos seeded images (guaranteed to return an image)
+      return `https://picsum.photos/seed/${encodeURIComponent(seed)}/900/560`;
+    }
+
+    // build posts with image urls
+    const postsWithImages = posts.map((p,i)=>({...p, image: imgFor(p.imageSeed || ('tech'+(i+1)))}));
+
+    const grid = document.getElementById('blogs');
+
+    function createCard(post){
+      const el = document.createElement('article');
+      el.className = 'card';
+      el.innerHTML = `
+        <img loading=\"lazy\" src=\"${post.image}\" alt=\"${post.title}\">
+        <div class=\"content\">
+          <div class=\"meta\">${post.date || ''} • ${post.author}</div>
+          <h3>${escapeHtml(post.title)}</h3>
+          <p>${escapeHtml(post.excerpt)}</p>
+          <div class=\"read\">
+            <div>${(post.tags||[]).map(t=>`<span class=\"tag\">#${t}</span>`).join('')}</div>
+            <button class=\"btn btn-primary\" onclick=\"openPost('${post.title.replace(/'/g,'\'')}')\">Read</button>
+          </div>
+        </div>
+      `;
+      return el;
+    }
+
+    function render(list){
+      grid.innerHTML = '';
+      list.forEach(p=>grid.appendChild(createCard(p)));
+      observeCards();
+    }
+
+    // initial render
+    render(postsWithImages);
+
+    // search
+    const s = document.getElementById('s');
+    s.addEventListener('input', ()=>{
+      const q = s.value.trim().toLowerCase();
+      const filtered = postsWithImages.filter(p=> (p.title + ' ' + p.excerpt + ' ' + (p.tags||[]).join(' ') + ' ' + p.author).toLowerCase().includes(q));
+      render(filtered);
+    });
+
+    // intersection observer for animation
+    function observeCards(){
+      const cards = document.querySelectorAll('.card');
+      const io = new IntersectionObserver((entries, obs)=>{
+        entries.forEach((entry)=>{
+          if(entry.isIntersecting){
+            entry.target.style.animation = 'fadeUp 600ms ease forwards';
+            obs.unobserve(entry.target);
+          }
+        });
+      },{threshold:0.12});
+      cards.forEach(c=>io.observe(c));
+    }
+
+    // Open post in new tab with simple content (could be replaced by full post page)
+    function openPost(title){
+      const p = postsWithImages.find(x=>x.title===title);
+      const win = window.open('', '_blank');
+      if(!p){ win.document.write('<p>Post not found</p>'); return; }
+      win.document.write(`<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${escapeHtml(p.title)}</title><style>body{background:#071018;color:#fff;font-family:Inter,system-ui;padding:20px;}img{max-width:100%;height:auto;border-radius:8px} .meta{color:#9aa4b2}</style></head><body><h1>${escapeHtml(p.title)}</h1><div class=\"meta\">${p.date || ''} • ${p.author}</div><img src=\"${p.image}\" alt=\"${escapeHtml(p.title)}\"><p style=\"margin-top:12px;color:#cfe3ffcc\">${escapeHtml(p.content)}</p></body></html>`);
+    }
+
+    // mobile menu toggle
+    function toggleMobile(){
+      const el = document.getElementById('mobileMenu');
+      el.style.display = (el.style.display==='none' || !el.style.display)?'block':'none';
+    }
+
+    // auth modal handlers
+    function openSignup(){ openAuth('signup') }
+    function openLogin(){ openAuth('login') }
+    function openAuth(mode){
+      document.getElementById('authModal').style.display='flex';
+      document.getElementById('authTitle').innerText = mode==='signup' ? 'Signup' : 'Login';
+      document.getElementById('nameInput').style.display = mode==='signup' ? 'block' : 'none';
+    }
+    function closeAuth(){ document.getElementById('authModal').style.display='none'; document.getElementById('authMsg').innerText=''; }
+
+    document.getElementById('authForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('nameInput').value;
+      const email = document.getElementById('emailInput').value;
+      const password = document.getElementById('passInput').value;
+      const mode = document.getElementById('authTitle').innerText.toLowerCase();
+      try{
+        const res = await fetch('/' + (mode==='signup' ? 'signup' : 'login'), {
+          method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({name,email,password})
+        });
+        const json = await res.json();
+        document.getElementById('authMsg').innerText = json.message || 'Done';
+        if(json.message && json.message.toLowerCase().includes('success')) setTimeout(closeAuth,800);
+      }catch(err){ document.getElementById('authMsg').innerText = 'Server error'; console.error(err) }
+    });
+
+    // small escape helper
+    function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  </script>
+</body>
+</html>
